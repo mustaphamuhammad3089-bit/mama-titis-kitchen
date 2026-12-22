@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mama Titi's Kitchen · Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Mama Titi's Kitchen</a>
+    <nav class="nav">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Lagos · Nigerian kitchen</p>
+        <h1>Fresh Nigerian meals, made with love</h1>
+        <p>Jollof rice, pounded yam, suya and more. Dine in or order on WhatsApp.</p>
+        <div class="actions">
+          <a class="btn" href="#reserve">Reserve a table</a>
+          <a class="btn ghost" href="https://wa.me/2348012345678?text=Hello, I'd like to order">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="../hero.jpg" alt="Plate of Nigerian jollof rice with chicken">
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Our Menu</h2>
+      <p class="lead">Cooked fresh every day.</p>
+      <div class="menu-list">
+        <div class="menu-item"><div class="top"><h3>Jollof Rice &amp; Chicken</h3><span class="price">₦3,500</span></div><p>Smoky party jollof with grilled chicken.</p></div>
+        <div class="menu-item"><div class="top"><h3>Pounded Yam &amp; Egusi</h3><span class="price">₦4,000</span></div><p>Fresh pounded yam with rich egusi soup.</p></div>
+        <div class="menu-item"><div class="top"><h3>Fried Rice &amp; Plantain</h3><span class="price">₦3,500</span></div><p>Veggie fried rice with sweet fried plantain.</p></div>
+        <div class="menu-item"><div class="top"><h3>Beef Suya</h3><span class="price">₦2,500</span></div><p>Spicy grilled beef with onions and yaji.</p></div>
+        <div class="menu-item"><div class="top"><h3>Catfish Pepper Soup</h3><span class="price">₦4,500</span></div><p>Hot and peppery, perfect for the evening.</p></div>
+        <div class="menu-item"><div class="top"><h3>Moi Moi</h3><span class="price">₦800</span></div><p>Steamed bean pudding, soft and flavorful.</p></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2>Gallery</h2>
+      <p class="lead">A taste of what's on the table.</p>
+      <div class="gallery-grid">
+        <img src="../g1.jpg" alt="Plate of Nigerian swallow with soups">
+        <img src="../g2.jpg" alt="Grilled suya skewers">
+        <img src="../g3.jpg" alt="Bowl of Nigerian vegetable soup">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What guests say</h2>
+      <p class="lead">Sample testimonials for this concept project.</p>
+      <div class="testimonials">
+        <div class="quote"><p>"The best jollof in town, and fast delivery!"</p><span>Sample customer</span></div>
+        <div class="quote"><p>"Great suya. We booked a table easily."</p><span>Sample customer</span></div>
+        <div class="quote"><p>"Clean, friendly and tasty every time."</p><span>Sample customer</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details><summary>Do you deliver?</summary><p>Yes, within Lagos. Order on WhatsApp.</p></details>
+        <details><summary>Can I book for a group?</summary><p>Yes, use the reservation form below.</p></details>
+        <details><summary>What time do you close?</summary><p>We are open daily until 9pm.</p></details>
+      </div>
+    </section>
+
+    <section id="reserve" class="reserve">
+      <div class="reserve-box">
+        <h2>Reserve a table</h2>
+        <p class="lead">Send your details and we'll confirm on WhatsApp.</p>
+        <form id="reserve-form">
+          <label>Name <input type="text" name="name" required></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Date <input type="date" name="date" required></label>
+          <label>Time <input type="time" name="time" required></label>
+          <label class="full">Guests
+            <select name="guests" required>
+              <option value="1-2">1–2 people</option>
+              <option value="3-4">3–4 people</option>
+              <option value="5-8">5–8 people</option>
+              <option value="9+">9 or more</option>
+            </select>
+          </label>
+          <label class="full">Notes (optional) <textarea name="notes" rows="3"></textarea></label>
+          <button class="btn full" type="submit">Submit reservation</button>
+        </form>
+        <p id="form-msg" class="lead" role="status"></p>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Find Us</h2>
+      <p>12 Sample Street, Lagos (concept address)</p>
+      <p>Open daily: 10am – 9pm</p>
+      <iframe class="map" src="https://www.google.com/maps?q=Lagos,Nigeria&output=embed" loading="lazy" title="Map"></iframe>
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mama Titi's Kitchen · Concept project (Premium)</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/2348012345678?text=Hello" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+  <script>
+    const form = document.getElementById('reserve-form');
+    form.elements['date'].min = new Date().toISOString().split('T')[0];
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const d = new FormData(form);
+      const msg = [
+        "Hello, I'd like to reserve a table.",
+        "Name: " + d.get('name'),
+        "Email: " + d.get('email'),
+        "Date: " + d.get('date'),
+        "Time: " + d.get('time'),
+        "Guests: " + d.get('guests'),
+        "Notes: " + (d.get('notes') || 'None')
+      ].join('\n');
+      window.open('https://wa.me/2348012345678?text=' + encodeURIComponent(msg), '_blank');
+      document.getElementById('form-msg').textContent = 'Opening WhatsApp to send your request…';
+      form.reset();
+    });
+  </script>
+</body>
+
+
+  
+</html>
