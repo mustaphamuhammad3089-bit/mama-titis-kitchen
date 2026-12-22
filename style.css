@@ -66,4 +66,14 @@ footer { border-top:1px solid var(--ink); text-align:center; padding:1.25rem; fo
   .gallery-grid { grid-template-columns:repeat(3,1fr); }
   form { grid-template-columns:1fr 1fr; }
   .full { grid-column:1 / -1; }
-}
+}.testimonials { display:grid; gap:1rem; max-width:900px; margin:0 auto; }
+.quote { background:var(--soft); padding:1.25rem; border-radius:12px; }
+.quote p { font-style:italic; }
+.quote span { display:block; margin-top:.5rem; font-size:.85rem; color:var(--muted); }
+.faq { max-width:700px; margin:0 auto; }
+.faq details { border-bottom:1px solid var(--line); padding:.9rem 0; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq details p { margin-top:.5rem; color:var(--muted); }
+.map { width:100%; height:280px; border:0; border-radius:12px; margin-top:1rem; }
+.wa-float { position:fixed; right:1rem; bottom:1rem; z-index:20; background:#25d366; color:#fff; padding:.8rem 1.1rem; border-radius:999px; font-weight:600; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,.25); }
+@media (min-width:768px) { .testimonials { grid-template-columns:repeat(3,1fr); } }
