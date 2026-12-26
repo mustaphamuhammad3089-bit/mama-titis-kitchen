@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mama Titi's Kitchen · Scroll experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .story { position:relative; height:500vh; }
+    .stage { position:sticky; top:0; height:100vh; overflow:hidden; background:radial-gradient(circle at 50% 40%, #fff8ee, #f2e2cc); }
+    .dish { position:absolute; left:50%; top:50%; border-radius:50%; object-fit:cover; box-shadow:0 20px 40px rgba(0,0,0,.25); will-change:transform,opacity; }
+    .dish.main { width:min(58vw,340px); height:min(58vw,340px); z-index:2; transform:translate(-50%,-50%) translateY(-4vh); }
+    .dish.side { width:min(32vw,190px); height:min(32vw,190px); z-index:1; opacity:0; }
+    .steps { position:absolute; top:11vh; left:0; right:0; text-align:center; padding:0 1.25rem; z-index:3; }
+    .step { position:absolute; left:0; right:0; opacity:0; transform:translateY(12px); transition:opacity .4s, transform .4s; }
+    .step.on { opacity:1; transform:none; }
+    .step h2 { font-size:clamp(1.6rem,6vw,2.8rem); }
+    .step p { color:var(--muted); }
+    .step .btn { margin-top:.75rem; }
+    .end { text-align:center; padding:3rem 1.25rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../">Mama Titi's Kitchen</a>
+    <nav class="nav"><a href="../#menu">Menu</a><a href="../#reserve">Reserve</a></nav>
+  </header>
+
+  <div class="story">
+    <div class="stage">
+      <div class="steps">
+        <div class="step on"><h2>Start with the jollof</h2><p>Smoky party rice, cooked slowly.</p></div>
+        <div class="step"><h2>Add the suya</h2><p>Spicy grilled beef with onions and yaji.</p></div>
+        <div class="step"><h2>A bowl of rich soup</h2><p>Made fresh with local vegetables.</p></div>
+        <div class="step"><h2>Swallow to complete it</h2><p>Soft, warm and ready to eat.</p></div>
+        <div class="step"><h2>Your table is ready</h2><p>Order now or reserve a seat.</p><a class="btn" href="../#reserve">Reserve a table</a></div>
+      </div>
+
+      <img class="dish main" src="../hero.jpg" alt="Jollof rice with chicken">
+      <img class="dish side" src="../g2.jpg" alt="Grilled suya skewers" data-from="-80,40,-50" data-to="-30,24,-6" data-start="0.15">
+      <img class="dish side" src="../g3.jpg" alt="Bowl of vegetable soup" data-from="80,40,50" data-to="30,24,8" data-start="0.35">
+      <img class="dish side" src="../g1.jpg" alt="Swallow with soups" data-from="0,90,30" data-to="0,36,0" data-start="0.55">
+    </div>
+  </div>
+
+  <div class="end">
+    <h2>Hungry yet?</h2>
+    <p class="lead">Order on WhatsApp and we'll have it ready.</p>
+    <a class="btn" href="https://wa.me/2348012345678?text=Hello, I'd like to order">Order on WhatsApp</a>
+  </div>
+  <footer><p>&copy; 2026 Mama Titi's Kitchen · Concept project (Scroll)</p></footer>
+
+  <script>
+    const story = document.querySelector('.story');
+    const items = [...document.querySelectorAll('[data-from]')];
+    const steps = [...document.querySelectorAll('.step')];
+    const marks = [0, 0.15, 0.35, 0.55, 0.8];
+    const clamp = n => Math.min(1, Math.max(0, n));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+
+    function render(p) {
+      items.forEach(el => {
+        const [fx, fy, fr] = el.dataset.from.split(',').map(Number);
+        const [tx, ty, tr] = el.dataset.to.split(',').map(Number);
+        const t = ease(clamp((p - Number(el.dataset.start)) / 0.2));
+        const x = fx + (tx - fx) * t, y = fy + (ty - fy) * t, r = fr + (tr - fr) * t;
+        el.style.opacity = t;
+        el.style.transform = 'translate(-50%,-50%) translate(' + x + 'vw,' + y + 'vh) rotate(' + r + 'deg) scale(' + (0.6 + 0.4 * t) + ')';
+      });
+      let idx = 0;
+      marks.forEach((m, i) => { if (p >= m) idx = i; });
+      steps.forEach((s, i) => s.classList.toggle('on', i === idx));
+    }
+
+    function onScroll() {
+      const total = story.offsetHeight - window.innerHeight;
+      render(clamp(-story.getBoundingClientRect().top / total));
+    }
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      story.style.height = '100vh';
+      render(1);
+    } else {
+      let ticking = false;
+      const handler = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); }
+      };
+      window.addEventListener('scroll', handler);
+      window.addEventListener('resize', handler);
+      onScroll();
+    }
+  </script>
+</body>
+</html>
