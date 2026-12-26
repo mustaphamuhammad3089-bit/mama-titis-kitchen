@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mama Titi's Kitchen · Jollof</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#111; --muted:#666; --line:#e6e6e6; --accent:#b8421b; --soft:#faf7f3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    
+    body { font-family:'Poppins',sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+    h1, h2, h3 { font-family:'Playfair Display',Georgia,serif; font-weight:700; line-height:1.15; }
+    a { color:inherit; text-decoration:none; }
+
+    .btn { display:inline-block; background:var(--ink); color:#fff; border:1px solid var(--ink); padding:.8rem 1.6rem; border-radius:999px; font-family:'Poppins',sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; text-align:center; }
+    .btn:hover { background:var(--accent); border-color:var(--accent); }
+
+    .bar { position:sticky; top:0; z-index:20; height:54px; display:flex; justify-content:space-between; align-items:center; padding:0 1.25rem; background:#fff; border-bottom:1px solid var(--ink); }
+    .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.2rem; font-weight:700; color:var(--ink); }
+    .soc { display:flex; gap:1rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+    .soc a:hover { color:var(--accent); }
+
+    .story { position:relative; height:500vh; }
+    .stage { position:sticky; top:54px; height:calc(100vh - 54px); overflow:hidden; background:radial-gradient(circle at 50% 55%, #fffaf2, #f3e6d3); }
+    .steps { position:absolute; top:2vh; left:0; right:0; height:26vh; text-align:center; padding:0 1.25rem; z-index:5; pointer-events:none; }
+    .step { position:absolute; left:0; right:0; opacity:0; transform:translateY(12px); transition:opacity .4s, transform .4s; }
+    .step.on { opacity:1; transform:none; }
+    .step.on .btn { pointer-events:auto; }
+    .step h2 { font-size:clamp(1.4rem,5.5vw,2.4rem); color:var(--ink); }
+    .step p { color:var(--muted); font-size:.95rem; }
+    .step .btn { margin-top:.6rem; }
+
+    .ing { position:absolute; left:50%; top:62%; width:min(17vw,90px); display:flex; flex-direction:column; align-items:center; opacity:0; will-change:transform,opacity; z-index:2; }
+    .ing svg, .ing img { width:100%; height:auto; display:block; }
+    .tag { display:flex; flex-direction:column; align-items:center; margin-top:2px; }
+    .tag::before { content:''; width:1px; height:14px; background:var(--ink); }
+    .tag span { border-bottom:1px solid var(--ink); padding:0 .35rem .15rem; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; font-weight:600; }
+    .plate { position:absolute; left:50%; top:62%; width:min(60vw,38vh,340px); height:min(60vw,38vh,340px); border-radius:50%; object-fit:cover; box-shadow:0 24px 50px rgba(0,0,0,.28); opacity:0; z-index:3; }
+
+    .reserve { background:var(--soft); padding:3rem 1.25rem; }
+    .reserve-box { max-width:420px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.5rem; }
+    .reserve h2 { text-align:center; font-size:1.8rem; margin-bottom:.4rem; }
+    .lead { text-align:center; color:var(--muted); margin-bottom:1.25rem; font-size:.9rem; }
+    form { display:grid; gap:1rem; }
+    .row { display:grid; gap:1rem; }
+    label { display:grid; gap:.35rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+    input, select, textarea { width:100%; min-width:0; font-family:inherit; font-size:1rem; letter-spacing:normal; text-transform:none; font-weight:400; padding:.7rem .8rem; border:1px solid #ccc; border-radius:10px; background:#fff; color:var(--ink); }
+    input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+    form .btn { width:100%; }
+    #form-msg { margin:1rem 0 0; min-height:1.4rem; }
+
+    footer { border-top:1px solid var(--ink); text-align:center; padding:1.25rem; font-size:.8rem; color:var(--muted); }
+
+    @media (min-width:520px) { .row { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="#">Mama Titi's Kitchen</a>
+    <div class="soc"><a href="#">Instagram</a><a href="#">TikTok</a></div>
+  </header>
+
+  <div class="story">
+    <div class="stage">
+      <div class="steps">
+        <div class="step on"><h2>Start with the best ingredients</h2><p>Ripe tomatoes, peppers, onions, rice and spices.</p></div>
+        <div class="step"><h2>Blend the base</h2><p>Tomatoes, red pepper and scotch bonnet make the sauce.</p></div>
+        <div class="step"><h2>Season it right</h2><p>Onions, black pepper and salt build the flavor.</p></div>
+        <div class="step"><h2>Cook it together</h2><p>The rice and chicken join the pot.</p></div>
+        <div class="step"><h2>Jollof Rice &amp; Chicken</h2><p>Smoky, spicy and served hot.</p><a class="btn" href="#reserve">Reserve a table</a></div>
+      </div>
+
+      <div class="ing" data-img="tomato.png"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="56" r="34" fill="#d62f1f"/><circle cx="40" cy="46" r="8" fill="#ec6a52" opacity=".6"/><path d="M50 20l7 11 13-4-6 11 10 7-13 2-4 12-7-10-12 3 6-11-9-8 12-1z" fill="#3f7d2a"/></svg><div class="tag"><span>Tomatoes</span></div></div>
+      <div class="ing" data-img="red-pepper.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 30C24 28 14 62 34 84c7 8 25 8 32 0 20-22 10-56-16-54z" fill="#e0381f"/><path d="M46 14h8v18h-8z" fill="#3f7d2a"/><path d="M50 30v54" stroke="#b02a15" stroke-width="2" fill="none"/></svg><div class="tag"><span>Red pepper</span></div></div>
+      <div class="ing" data-img="scotch-bonnet.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 36C26 30 16 54 30 72c8 10 14 6 20 14 6-8 12-4 20-14 14-18 4-42-20-36z" fill="#f59e0b"/><path d="M47 18h6v20h-6z" fill="#3f7d2a"/></svg><div class="tag"><span>Scotch bonnet</span></div></div>
+      <div class="ing" data-img="onion.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12c3 14 30 22 30 50 0 20-16 28-30 28S20 82 20 62c0-28 27-36 30-50z" fill="#c25b86"/><path d="M50 18c-8 20-14 40-8 70M50 18c8 20 14 40 8 70" stroke="#e8a9c4" stroke-width="2" fill="none"/></svg><div class="tag"><span>Onions</span></div></div>
+      <div class="ing" data-img="black-pepper.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 52h72c0 22-16 36-36 36S14 74 14 52z" fill="#8a5a2b"/><ellipse cx="50" cy="52" rx="36" ry="10" fill="#2b2b2b"/><g fill="#666"><circle cx="38" cy="48" r="2"/><circle cx="52" cy="46" r="2"/><circle cx="62" cy="50" r="2"/><circle cx="46" cy="52" r="2"/></g></svg><div class="tag"><span>Black pepper</span></div></div>
+      <div class="ing" data-img="salt.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 52h72c0 22-16 36-36 36S14 74 14 52z" fill="#8a5a2b"/><path d="M20 52c4-22 56-22 60 0z" fill="#f4f4f4"/><ellipse cx="50" cy="52" rx="36" ry="8" fill="#e6e6e6"/></svg><div class="tag"><span>Salt</span></div></div>
+      <div class="ing" data-img="rice.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 52h72c0 22-16 36-36 36S14 74 14 52z" fill="#8a5a2b"/><path d="M18 52c6-26 58-26 64 0z" fill="#f7efe0"/><g stroke="#d9c9a8" stroke-width="2"><path d="M34 44l4 3M46 38l4 3M58 42l4 3M42 48l4 3M54 48l4 3"/></g></svg><div class="tag"><span>Rice</span></div></div>
+      <div class="ing" data-img="chicken.png"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 24c14-12 38-4 42 14 3 12-6 24-18 28L40 76 24 60l8-14c-6-8-6-16-2-22z" fill="#b8692a"/><path d="M40 76l-10 10a6 6 0 1 1-8-8l10-10z" fill="#f3e6cf"/></svg><div class="tag"><span>Chicken</span></div></div>
+
+      <img class="plate" src="../hero.jpg" alt="Nigerian jollof rice with chicken">
+    </div>
+  </div>
+
+  <section id="reserve" class="reserve">
+    <div class="reserve-box">
+      <h2>Reserve a table</h2>
+      <p class="lead">Pick your date, time and group size. We'll confirm on WhatsApp.</p>
+      <form id="reserve-form">
+        <label>Name <input type="text" name="name" required></label>
+        <div class="row">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Time <input type="time" name="time" required></label>
+        </div>
+        <label>Guests
+          <select name="guests" required>
+            <option value="1-2">1–2 people</option>
+            <option value="3-4">3–4 people</option>
+            <option value="5-8">5–8 people</option>
+            <option value="9+">9 or more</option>
+          </select>
+        </label>
+        <label>Notes (optional) <textarea name="notes" rows="3"></textarea></label>
+        <button class="btn" type="submit">Send reservation</button>
+      </form>
+      <p id="form-msg" class="lead" role="status"></p>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 Mama Titi's Kitchen · Concept project (Jollof)</p></footer>
+
+  <script>
+    const story = document.querySelector('.story');
+    const ings = [...document.querySelectorAll('.ing')];
+    const plate = document.querySelector('.plate');
+    const steps = [...document.querySelectorAll('.step')];
+    const marks = [0, 0.18, 0.4, 0.62, 0.88];
+    const N = ings.length;
+    const clamp = n => Math.min(1, Math.max(0, n));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    // Use real PNG photos if they exist next to hero.jpg, otherwise keep the icons
+    ings.forEach(el => {
+      const file = el.dataset.img;
+      if (!file) return;
+      const img = new Image();
+      img.alt = '';
+      img.onload = () => { const svg = el.querySelector('svg'); if (svg) svg.replaceWith(img); };
+      img.src = '../' + file;
+    });
+
+    function render(p) {
+      ings.forEach((el, i) => {
+        const ang = (-90 + i * 360 / N) * Math.PI / 180;
+        const ringX = Math.cos(ang) * 30, ringY = Math.sin(ang) * 17;
+        const rot0 = (i % 2 ? 1 : -1) * (50 + i * 10);
+        const t1 = ease(clamp((p - 0.02 - i * 0.04) / 0.2));
+        const t2 = ease(clamp((p - 0.56 - i * 0.012) / 0.18));
+        let x = lerp(ringX * 2.6, ringX, t1), y = lerp(ringY * 2.6, ringY, t1);
+        x = lerp(x, 0, t2); y = lerp(y, 0, t2);
+        const rot = lerp(rot0, 0, t1) + t2 * 120;
+        const sc = (0.6 + 0.4 * t1) * (1 - 0.75 * t2);
+        el.style.opacity = t1 * (1 - clamp((t2 - 0.4) / 0.6));
+        el.style.transform = 'translate(-50%,-50%) translate(' + x + 'vw,' + y + 'vh) rotate(' + rot + 'deg) scale(' + sc + ')';
+        el.querySelector('.tag').style.opacity = 1 - clamp(t2 * 3);
+      });
+      const t3 = ease(clamp((p - 0.7) / 0.18));
+      plate.style.opacity = t3;
+      plate.style.transform = 'translate(-50%,-50%) scale(' + (0.7 + 0.3 * t3) + ')';
+      let idx = 0;
+      marks.forEach((m, i) => { if (p >= m) idx = i; });
+      steps.forEach((s, i) => s.classList.toggle('on', i === idx));
+    }
+
+    function onScroll() {
+      const total = story.offsetHeight - window.innerHeight;
+      render(clamp(-story.getBoundingClientRect().top / total));
+    }
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      story.style.height = '100vh';
+      render(1);
+    } else {
+      let ticking = false;
+      const handler = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); }
+      };
+      window.addEventListener('scroll', handler);
+      window.addEventListener('resize', handler);
+      onScroll();
+    }
+
+    const form = document.getElementById('reserve-form');
+    form.elements['date'].min = new Date().toISOString().split('T')[0];
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const d = new FormData(form);
+      const msg = [
+        "Hello, I'd like to reserve a table.",
+        "Name: " + d.get('name'),
+        "Date: " + d.get('date'),
+        "Time: " + d.get('time'),
+        "Guests: " + d.get('guests'),
+        "Notes: " + (d.get('notes') || 'None')
+      ].join('\n');
+      window.open('https://wa.me/2348012345678?text=' + encodeURIComponent(msg), '_blank');
+      document.getElementById('form-msg').textContent = 'Opening WhatsApp to send your request…';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
